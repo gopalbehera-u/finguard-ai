@@ -9,3 +9,4 @@ models/adapters/
 *.egg-info/
 .vscode/
 requirements.lock
+data/processed/manifest.json
