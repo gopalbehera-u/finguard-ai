@@ -1,0 +1,8 @@
+Sample Bank Savings Account Policy
+Effective date: 2026-01-01
+
+Interest rate: 3.0% per annum for balances up to 1,00,000.
+Interest rate: 3.5% per annum for balances above 1,00,000.
+Minimum monthly average balance: 5,000.
+Non-maintenance charge: 150 per month if the balance falls below the minimum.
+Interest is calculated daily and credited quarterly.

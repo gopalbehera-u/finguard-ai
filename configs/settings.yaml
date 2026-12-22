@@ -1,0 +1,26 @@
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  adapter_path: "models/adapters/finguard-lora"
+  max_new_tokens: 300
+  temperature: 0.0
+
+embedding:
+  name: "sentence-transformers/all-MiniLM-L6-v2"
+
+retrieval:
+  top_k: 6
+  min_similarity: 0.35        # below this, "no verified information"
+  collection_name: "finguard_policies"
+
+scope:
+  threshold: 0.40             # below this, question is off-topic
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  chroma_db: "data/chroma_db"
+  scope_examples: "data/scope"
+
+chunking:
+  chunk_size: 120
+  chunk_overlap: 0

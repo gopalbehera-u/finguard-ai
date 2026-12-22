@@ -1,0 +1,9 @@
+Sample Bank Credit Card Policy
+Effective date: 2026-01-01
+
+Annual fee: 500 per year.
+Annual fee waiver: waived if yearly spending is above 1,50,000.
+Late payment charge: 400 if the minimum due is not paid by the due date.
+Interest on unpaid balance: 3.5% per month.
+Cash withdrawal fee: 2.5% of the amount withdrawn.
+Lost card: block the card immediately using net banking or the customer care number.

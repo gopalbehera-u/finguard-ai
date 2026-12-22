@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    image: finguard-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models/adapters:/app/models/adapters:ro
+      - ./data/chroma_db:/app/data/chroma_db
+      - ./data/processed:/app/data/processed
+      - hf_cache:/root/.cache/huggingface
+    command: >
+      sh -c "python scripts/sync_index.py &&
+             uvicorn finguard.api.main:app --host 0.0.0.0 --port 8000"
+
+volumes:
+  hf_cache:

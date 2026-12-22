@@ -1,0 +1,9 @@
+Sample Bank Fixed Deposit Policy
+Effective date: 2026-01-01
+
+Fixed deposit interest rate: 6.5% per annum for tenures of 1 to 2 years.
+Fixed deposit interest rate: 7.0% per annum for tenures above 2 years.
+Senior citizens get an additional 0.5% per annum.
+Minimum deposit: 10,000.
+Premature withdrawal penalty: 1% reduction in the interest rate.
+Interest is paid at maturity or quarterly, as chosen by the customer.

@@ -1,0 +1,9 @@
+Sample Bank Home Loan Policy
+Effective date: 2026-01-01
+
+Home loan interest rate: 8.5% per annum for salaried applicants.
+Home loan interest rate: 9.0% per annum for self-employed applicants.
+Maximum loan tenure: 30 years.
+Processing fee: 0.5% of the loan amount.
+Foreclosure charge: no charge on floating rate home loans.
+Documents required: identity proof, address proof, income proof and property papers.
