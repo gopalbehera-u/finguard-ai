@@ -1,0 +1,8 @@
+Sample Bank Debit Card Policy
+Effective date: 2026-01-01
+
+Daily ATM withdrawal limit: 40,000.
+Daily shopping purchase limit: 1,00,000.
+Card replacement fee: 200.
+Lost card: block the card immediately using net banking, the mobile app or the customer care number.
+Unauthorised transactions: report them to the bank as soon as possible.

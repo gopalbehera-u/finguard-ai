@@ -101,3 +101,19 @@ def repair_citations(answer: str, docs: list[Document]) -> str:
     if body.endswith("."):
         return body[:-1].rstrip() + markers + "."
     return body + markers
+
+
+def cited_passages_match_product(question: str, answer: str, docs: list[Document]) -> bool:
+    """If the question names a product, every passage the answer cites must
+    mention that product. Stops 'credit card fee' being quoted for a debit card."""
+    q = question.lower()
+    wanted = [aliases for aliases in PRODUCT_ALIASES.values() if any(a in q for a in aliases)]
+    if not wanted:
+        return True
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+    for n in cited:
+        if 1 <= n <= len(docs):
+            text = docs[n - 1].page_content.lower()
+            if not any(any(a in text for a in aliases) for aliases in wanted):
+                return False
+    return True

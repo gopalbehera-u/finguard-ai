@@ -10,6 +10,8 @@ SAV = "Sample Bank Savings Account Policy"
 HL = "Sample Bank Home Loan Policy"
 CC = "Sample Bank Credit Card Policy"
 FD = "Sample Bank Fixed Deposit Policy"
+DC = "Sample Bank Debit Card Policy"
+
 
 FACTS = [
     # ---------- Savings account ----------
@@ -148,6 +150,42 @@ FACTS = [
              "The premature withdrawal penalty is a 1% reduction in the interest rate [{c}]."),
             ("When is fixed deposit interest paid?",
              "Interest is paid at maturity or quarterly, as chosen by the customer [{c}]."),
+        ],
+    },
+
+
+        # ---------- Debit card ----------
+    {
+        "source": "sample_debit_card_policy.txt",
+        "text": f"{DC}\nDaily ATM withdrawal limit: 40,000.\nDaily shopping purchase limit: 1,00,000.\nCard replacement fee: 200.",
+        "qa": [
+            ("What is the daily ATM withdrawal limit?",
+             "The daily ATM withdrawal limit is 40,000 [{c}]."),
+            ("What is the daily shopping limit on a debit card?",
+             "The daily shopping purchase limit is 1,00,000 [{c}]."),
+            ("How much does a replacement debit card cost?",
+             "The card replacement fee is 200 [{c}]."),
+        ],
+    },
+    {
+        "source": "sample_debit_card_policy.txt",
+        "text": f"{DC}\nLost card: block the card immediately using net banking, the mobile app or the customer care number.\nUnauthorised transactions: report them to the bank as soon as possible.",
+        "qa": [
+            ("How do I block my debit card?",
+             "Block the card immediately using net banking, the mobile app or the customer care number [{c}]."),
+        ],
+    },
+    # ---------- Penalty questions (a14 failure) ----------
+    {
+        "source": "sample_fixed_deposit_policy.txt",
+        "text": f"{FD}\nPremature withdrawal penalty: 1% reduction in the interest rate.\nInterest is paid at maturity or quarterly, as chosen by the customer.",
+        "qa": [
+            ("What do I lose if I break my fixed deposit early?",
+             "The premature withdrawal penalty is a 1% reduction in the interest rate [{c}]."),
+            ("What happens if I withdraw my fixed deposit before maturity?",
+             "A premature withdrawal penalty applies: a 1% reduction in the interest rate [{c}]."),
+            ("Is there a charge for closing a fixed deposit early?",
+             "Yes, the premature withdrawal penalty is a 1% reduction in the interest rate [{c}]."),
         ],
     },
 ]

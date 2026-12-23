@@ -10,3 +10,4 @@ models/adapters/
 .vscode/
 requirements.lock
 data/processed/manifest.json
+models/

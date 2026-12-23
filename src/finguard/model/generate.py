@@ -9,6 +9,7 @@ from finguard.guardrails.output_checks import covers_topic, is_grounded
 from finguard.model.loader import load_model
 from finguard.retrieval.retriever import format_citation, format_context
 from finguard.guardrails.output_checks import (
+     cited_passages_match_product,
     covers_topic,
     currency_grounded,
     is_grounded,
@@ -70,10 +71,11 @@ def answer_question(question: str, docs: list[Document], generator=generate_text
         return Answer(text=fallback, used_model=False)
 
     text = generator(build_messages(question, docs))
-    # print("RAW MODEL OUTPUT:", text)          # temporary, delete after testing
     if not has_content(text) or not is_grounded(text, docs) or not currency_grounded(text, docs):
-          return Answer(text=fallback, used_model=True, grounded=False)
+        return Answer(text=fallback, used_model=True, grounded=False)
 
     text = repair_citations(text, docs)
-    return Answer(text=text, sources=[format_citation(d) for d in docs])
+    if not cited_passages_match_product(question, text, docs):
+        return Answer(text=fallback, used_model=True, grounded=False)
 
+    return Answer(text=text, sources=[format_citation(d) for d in docs])

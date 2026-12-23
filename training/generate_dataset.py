@@ -36,6 +36,14 @@ MISSING_QUESTIONS = [
     "What is the gold loan interest rate?",
     "What is the locker rental fee?",
     "What is the overdraft interest rate?",
+    "What is the overdraft interest rate?",
+    "What is the annual fee for a debit card?",
+    "What is the debit card annual maintenance charge?",
+    "What is the credit card joining fee?",
+    "What is the home loan prepayment penalty percentage?",
+    "What is the fixed deposit tax deduction rate?",
+    "What is the savings account debit card fee?",
+
 ]
 
 # Rewordings so the model does not memorize exact questions.

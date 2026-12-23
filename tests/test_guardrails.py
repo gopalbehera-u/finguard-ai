@@ -128,3 +128,17 @@ def test_normal_banking_questions_are_untouched():
     q = "What is the interest rate for balances above 1,00,000?"
     assert redact(q) == q
     assert not contains_pii("What is the minimum balance of 5,000?")
+
+
+
+def test_credit_card_fee_is_not_accepted_for_debit_card_question():
+    from finguard.guardrails.output_checks import cited_passages_match_product
+
+    docs = [
+        Document(page_content="Sample Bank Credit Card Policy\nAnnual fee: 500 per year.", metadata={}),
+        Document(page_content="Sample Bank Debit Card Policy\nCard replacement fee: 200.", metadata={}),
+    ]
+    q = "What is the annual fee for a debit card?"
+    assert not cited_passages_match_product(q, "The annual fee is 500 per year [1].", docs)
+    assert cited_passages_match_product(q, "The replacement fee is 200 [2].", docs)
+    assert cited_passages_match_product("What is the interest rate?", "It is 500 [1].", docs)
